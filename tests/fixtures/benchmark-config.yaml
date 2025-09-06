@@ -1,0 +1,21 @@
+health_check_interval: 5
+graceful_shutdown: true
+logging: warn  # Reduce logging for better performance
+
+targets:
+  httpBench:
+    protocol: 'http'
+    listener: 8080
+    backends:
+      - host: "127.0.0.1"
+        port: 8091
+        health_path: "/health"
+      - host: "127.0.0.1"
+        port: 8092
+        health_path: "/health"
+      - host: "127.0.0.1"
+        port: 8093
+        health_path: "/health"
+      - host: "127.0.0.1"
+        port: 8094
+        health_path: "/health"
